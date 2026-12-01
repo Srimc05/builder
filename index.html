@@ -7,6 +7,20 @@
     <meta name="theme-color" content="#ffffff" />
     <title>Hari Shankar Builders — Building Trust. Creating Homes. Since 2001.</title>
     <meta name="description" content="Established builder and property developer in South India. Direct involvement at every stage, long customer relationships." />
+    <script>
+      // Home page: start the hero photograph now, instead of after the app's
+      // JavaScript has loaded. Must match the hero <img> srcset/sizes
+      // (src/features/home/hero-cinematic.tsx) so the browser reuses it.
+      if (location.pathname === "/") {
+        var l = document.createElement("link")
+        l.rel = "preload"
+        l.as = "image"
+        l.fetchPriority = "high"
+        l.setAttribute("imagesrcset", "/images/hero-residence-dusk-640.webp 640w, /images/hero-residence-dusk-1280.webp 1280w, /images/hero-residence-dusk-1920.webp 1920w")
+        l.setAttribute("imagesizes", "(max-aspect-ratio: 3/4) 88vh, (max-aspect-ratio: 3/2) 150vh, 100vw")
+        document.head.appendChild(l)
+      }
+    </script>
     <!--
       Boot loader: shown instantly, before any JavaScript downloads, and
       dismissed from src/lib/boot.ts once the font and hero image are ready.

@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from "react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, m as motion } from "motion/react"
 import { Search } from "lucide-react"
 
 import { FilterChips } from "@/components/shared/filter-chips"

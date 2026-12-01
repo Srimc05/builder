@@ -24,6 +24,18 @@ function markReady() {
   listeners.forEach((l) => l())
 }
 
+/** Resolves once the loader has started to lift (the first screen is complete). */
+export function whenBootReady(): Promise<void> {
+  if (ready) return Promise.resolve()
+  return new Promise((resolve) => {
+    const done = () => {
+      listeners.delete(done)
+      resolve()
+    }
+    listeners.add(done)
+  })
+}
+
 /** True once the loader has started to lift — use it to start entrance animations. */
 export function useBootReady() {
   return useSyncExternalStore(

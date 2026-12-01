@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { motion } from "motion/react"
+import { m as motion } from "motion/react"
 import { ArrowUpRight, Mail, MessageCircle, Phone, X } from "lucide-react"
 import { Link } from "react-router"
 

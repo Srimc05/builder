@@ -1,0 +1,22 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:builder-orcin-kappa.vercel.app:site:home",
+      "displayName": "Hari Shankar Builders",
+      "type": "application/json",
+      "data": {
+        "name": "Hari Shankar Builders",
+        "description": "Builder and property developer in South India since 2001: residential, individual and industrial construction, and renovation.",
+        "url": "https://builder-orcin-kappa.vercel.app/",
+        "llmsTxt": "https://builder-orcin-kappa.vercel.app/llms.txt",
+        "sitemap": "https://builder-orcin-kappa.vercel.app/sitemap.xml"
+      },
+      "representativeQueries": [
+        "construction company in South India",
+        "build my own house on my plot",
+        "industrial construction contractor",
+        "home renovation builder"
+      ]
+    }
+  ]
+}

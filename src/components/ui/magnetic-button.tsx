@@ -14,7 +14,7 @@
  *    the button and leave the outline showing
  */
 import React, { useRef, useState } from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { m as motion, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 

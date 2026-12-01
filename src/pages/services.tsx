@@ -24,11 +24,11 @@ export function ServicesPage() {
 
   return (
     <>
-      <PageMeta title="Services" description="Residential, commercial and industrial construction and renovation, delivered with direct involvement at every stage." />
+      <PageMeta title="Services" description="Residential, individual and industrial construction and renovation, delivered with direct involvement at every stage." />
       <PageHeader
         image="tower-cranes"
         eyebrow="Services"
-        title={["Residential, commercial", "and industrial."]}
+        title={["Residential, individual", "and industrial."]}
         description="Construction and renovation services, delivered with direct involvement at every stage."
       >
         <nav aria-label="Services on this page" className="mt-10 flex flex-wrap gap-2">

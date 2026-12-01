@@ -1,5 +1,5 @@
 import { useRef, useState } from "react"
-import { AnimatePresence, motion } from "motion/react"
+import { AnimatePresence, m as motion } from "motion/react"
 import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router"
 
@@ -43,7 +43,7 @@ export function ServicesShowcase() {
           index="02"
           eyebrow="Services"
           title={["What we build,", "and how we build it."]}
-          description="Residential, commercial and industrial construction, plus renovation — each handled with direct involvement from start to finish."
+          description="Residential, individual and industrial construction, plus renovation — each handled with direct involvement from start to finish."
           action={<ArrowLink to="/services">All services</ArrowLink>}
         />
 

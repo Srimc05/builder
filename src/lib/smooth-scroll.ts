@@ -1,5 +1,5 @@
 import { useEffect } from "react"
-import Lenis from "lenis"
+import type Lenis from "lenis"
 import "lenis/dist/lenis.css"
 
 import { useMediaQuery } from "@/hooks/use-media-query"
@@ -11,7 +11,7 @@ import { useMediaQuery } from "@/hooks/use-media-query"
  * sections and ScrollRestoration work unchanged.
  *
  * Off on touch screens (native touch scrolling is already smooth) and for
- * visitors who prefer reduced motion.
+ * visitors who prefer reduced motion. Its code is only downloaded when used.
  */
 let lenis: Lenis | null = null
 
@@ -25,35 +25,45 @@ export function useSmoothScroll() {
 
   useEffect(() => {
     if (!enabled) return
-    const instance = new Lenis({
-      lerp: LERP,
-      autoRaf: true,
-      // Clicking a link stops any glide still running, so the next page starts clean.
-      stopInertiaOnNavigate: true,
-      // Dialogs (menu, consultation form, lightbox) scroll natively.
-      prevent: (node) => node.getAttribute("role") === "dialog",
-    })
-    lenis = instance
+    let cancelled = false
+    let cleanup: (() => void) | undefined
+    void import("lenis").then(({ default: LenisClass }) => {
+      if (cancelled) return
+      const instance = new LenisClass({
+        lerp: LERP,
+        autoRaf: true,
+        // Clicking a link stops any glide still running, so the next page starts clean.
+        stopInertiaOnNavigate: true,
+        // Dialogs (menu, consultation form, lightbox) scroll natively.
+        prevent: (node) => node.getAttribute("role") === "dialog",
+      })
+      lenis = instance
 
-    // Pause while a dialog is open, so the page behind it can't glide. Radix
-    // blocks the wheel with its own listener, which Lenis would bypass, so we
-    // watch for the dialog itself (Radix portals it straight into <body>).
-    const sync = () => {
-      const locked =
-        document.querySelector('[role="dialog"]') !== null ||
-        document.body.hasAttribute("data-scroll-locked") ||
-        document.body.style.overflow === "hidden"
-      if (locked) instance.stop()
-      else instance.start()
-    }
-    const observer = new MutationObserver(sync)
-    observer.observe(document.body, { childList: true, attributes: true, attributeFilter: ["data-scroll-locked", "style"] })
-    sync()
+      // Pause while a dialog is open, so the page behind it can't glide. Radix
+      // blocks the wheel with its own listener, which Lenis would bypass, so we
+      // watch for the dialog itself (Radix portals it straight into <body>).
+      const sync = () => {
+        const locked =
+          document.querySelector('[role="dialog"]') !== null ||
+          document.body.hasAttribute("data-scroll-locked") ||
+          document.body.style.overflow === "hidden"
+        if (locked) instance.stop()
+        else instance.start()
+      }
+      const observer = new MutationObserver(sync)
+      observer.observe(document.body, { childList: true, attributes: true, attributeFilter: ["data-scroll-locked", "style"] })
+      sync()
+
+      cleanup = () => {
+        observer.disconnect()
+        instance.destroy()
+        if (lenis === instance) lenis = null
+      }
+    })
 
     return () => {
-      observer.disconnect()
-      instance.destroy()
-      if (lenis === instance) lenis = null
+      cancelled = true
+      cleanup?.()
     }
   }, [enabled])
 }

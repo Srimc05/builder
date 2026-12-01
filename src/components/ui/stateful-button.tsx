@@ -14,7 +14,7 @@
  *  - no shared `layoutId`, so several buttons can coexist on one page
  */
 import React, { useCallback, useEffect, useRef, useState } from "react"
-import { motion, useAnimate, useReducedMotion } from "motion/react"
+import { m as motion, useAnimate, useReducedMotion } from "motion/react"
 
 import { cn } from "@/lib/utils"
 

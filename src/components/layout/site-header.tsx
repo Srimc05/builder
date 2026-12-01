@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react"
-import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react"
+import { lazy, Suspense, useEffect, useState } from "react"
+import { AnimatePresence, m as motion, useMotionValueEvent, useReducedMotion, useScroll } from "motion/react"
 import { NavLink, useLocation } from "react-router"
 
 import { ActionButton } from "@/components/shared/action-button"
@@ -15,7 +15,9 @@ import { cn } from "@/lib/utils"
 
 import { FullscreenMenu } from "./fullscreen-menu"
 import { Logo } from "./logo"
-import { MobileNav } from "./mobile-nav"
+
+// The original slide-in menu (used only by the "classic" design) loads on demand.
+const MobileNav = lazy(() => import("./mobile-nav").then((m) => ({ default: m.MobileNav })))
 
 /** Pages that open with a full-bleed photograph, so the header starts light-on-dark. */
 function hasDarkHero(pathname: string) {
@@ -159,7 +161,9 @@ export function SiteHeader() {
             >
               Get a Free Quote
             </ActionButton>
-            <Menu overDark={overDark} isActive={isActive} />
+            <Suspense fallback={<span aria-hidden className="size-11 min-[72rem]:hidden" />}>
+              <Menu overDark={overDark} isActive={isActive} />
+            </Suspense>
           </motion.div>
         </div>
       </div>

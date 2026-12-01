@@ -10,7 +10,7 @@
  *   5 Inspection     – a magnifier checks each floor, ticking them off
  *   6 Handover       – facade closes in, windows glow, trees grow, keys handed over
  */
-import { motion, useTransform, type MotionValue } from "motion/react"
+import { m as motion, useTransform, type MotionValue } from "motion/react"
 
 const N = 7
 const GROUND = 460

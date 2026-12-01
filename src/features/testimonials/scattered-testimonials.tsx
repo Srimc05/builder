@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { motion, useReducedMotion, type PanInfo } from "motion/react"
+import { m as motion, useReducedMotion, type PanInfo } from "motion/react"
 import { ArrowLeft, ArrowRight, Quote } from "lucide-react"
 
 import { ResponsiveImage } from "@/components/shared/responsive-image"

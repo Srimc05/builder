@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { AnimatePresence, LayoutGroup, motion } from "motion/react"
+import { AnimatePresence, LayoutGroup, m as motion } from "motion/react"
 import { Clock, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react"
 
 import { ActionButton } from "@/components/shared/action-button"

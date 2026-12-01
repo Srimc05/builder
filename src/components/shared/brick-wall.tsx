@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import { animate, motion, useInView, useReducedMotion, type Variants } from "motion/react"
+import { animate, m as motion, useInView, useReducedMotion, type Variants } from "motion/react"
 
 import { brick, BRICK_PATTERN } from "@/components/shared/brick"
 import { ResponsiveImage } from "@/components/shared/responsive-image"

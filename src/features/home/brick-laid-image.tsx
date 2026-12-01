@@ -1,5 +1,5 @@
 import { useId } from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { m as motion, useReducedMotion } from "motion/react"
 
 import type { Photo } from "@/content/types"
 import { imageSrc } from "@/lib/images"

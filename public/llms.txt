@@ -1,0 +1,13 @@
+# Hari Shankar Builders
+
+> Builder and property developer in South India since 2001. Residential, individual and industrial construction, plus renovation, with direct involvement at every stage and long customer relationships.
+
+## Pages
+
+- [Home](https://builder-orcin-kappa.vercel.app/): Overview of the company, services, projects and process
+- [About](https://builder-orcin-kappa.vercel.app/about): The company's story and values
+- [Services](https://builder-orcin-kappa.vercel.app/services): Residential, individual and industrial construction, and renovation and remodelling
+- [Projects](https://builder-orcin-kappa.vercel.app/projects): Completed and ongoing projects
+- [Our Process](https://builder-orcin-kappa.vercel.app/process): How a project runs, from the first plan to handover
+- [Blog](https://builder-orcin-kappa.vercel.app/blog): Articles on planning and building
+- [Contact](https://builder-orcin-kappa.vercel.app/contact): Enquiry form and contact details

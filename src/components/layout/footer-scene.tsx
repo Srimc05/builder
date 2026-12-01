@@ -9,7 +9,7 @@
  *
  * Pure SVG (no images). Decorative only, hidden from assistive technology.
  */
-import { motion, type Variants } from "motion/react"
+import { m as motion, type Variants } from "motion/react"
 
 const VB_W = 1600
 const VB_H = 340

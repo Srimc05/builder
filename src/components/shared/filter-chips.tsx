@@ -1,5 +1,5 @@
 import { useId } from "react"
-import { LayoutGroup, motion } from "motion/react"
+import { LayoutGroup, m as motion } from "motion/react"
 
 import { EASE } from "@/lib/motion"
 import { cn } from "@/lib/utils"

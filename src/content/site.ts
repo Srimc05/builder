@@ -51,7 +51,7 @@ export const navigation = [
 /** Options shown in every enquiry form's "Construction type" field. */
 export const constructionTypes = [
   "Residential",
-  "Commercial",
+  "Individual",
   "Industrial",
   "Renovation / Remodeling",
   "Other",

@@ -1,7 +1,7 @@
 import type { Service } from "./types"
 
 /**
- * Confirmed services only: residential, commercial, industrial and renovation.
+ * Confirmed services only: residential, individual, industrial and renovation.
  */
 export const services: Service[] = [
   {
@@ -14,13 +14,13 @@ export const services: Service[] = [
     image: { name: "svc-residential", alt: "Row of new two-storey homes with sandstone facades and red awnings" },
   },
   {
-    slug: "commercial-construction",
-    title: "Commercial Construction",
-    summary: "Offices, retail and hospitality spaces delivered on programme.",
+    slug: "individual-construction",
+    title: "Individual Construction",
+    summary: "Your own house on your own plot, built to your plans and budget.",
     description:
-      "Commercial buildings demand predictable schedules and disciplined site management. We plan sequencing carefully, coordinate trades closely and keep stakeholders informed at every milestone.",
-    deliverables: ["Office buildings", "Retail & showrooms", "Hospitality", "Shell & core works"],
-    image: { name: "svc-commercial", alt: "Multi-storey concrete buildings under construction in an Indian city" },
+      "For owners building a single home of their own, we take on the complete build, from the foundation to the finishing, with one team accountable to you and regular updates at every stage.",
+    deliverables: ["Construction on your plot", "Plan & budget review", "Structural works", "Finishing & handover"],
+    image: { name: "white-house", alt: "White two-storey house with a garden path and lawn" },
   },
   {
     slug: "industrial-construction",

@@ -1,4 +1,4 @@
-import { motion, useScroll, useSpring } from "motion/react"
+import { m as motion, useScroll, useSpring } from "motion/react"
 import { ArrowLeft } from "lucide-react"
 import { Link, useParams } from "react-router"
 

@@ -1,5 +1,5 @@
 import type { ReactNode, Ref } from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { m as motion, useReducedMotion } from "motion/react"
 
 import { useBootReady } from "@/lib/boot"
 import { EASE, fadeUp, revealViewport, stagger } from "@/lib/motion"

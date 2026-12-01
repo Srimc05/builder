@@ -1,14 +1,5 @@
 import { useEffect, useRef, useState } from "react"
-import {
-  animate,
-  motion,
-  useInView,
-  useMotionValue,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-} from "motion/react"
+import { animate, m as motion, useInView, useMotionValue, useMotionValueEvent, useReducedMotion, useScroll, useSpring } from "motion/react"
 import { ClipboardCheck, HardHat, KeyRound, MessagesSquare, PencilRuler, ScanSearch, Stamp, type LucideIcon } from "lucide-react"
 
 import { SectionHeading } from "@/components/shared/section-heading"

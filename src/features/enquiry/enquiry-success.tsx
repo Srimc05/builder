@@ -1,5 +1,5 @@
 import type { ReactNode } from "react"
-import { motion, useReducedMotion } from "motion/react"
+import { m as motion, useReducedMotion } from "motion/react"
 
 import { EASE } from "@/lib/motion"
 

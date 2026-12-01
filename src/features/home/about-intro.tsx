@@ -1,4 +1,4 @@
-import { motion, useScroll, useTransform, useReducedMotion } from "motion/react"
+import { m as motion, useScroll, useTransform, useReducedMotion } from "motion/react"
 import { useRef } from "react"
 
 import { ArrowLink } from "@/components/shared/arrow-link"

@@ -1,0 +1,5 @@
+# Every page is open to search engines.
+User-agent: *
+Allow: /
+
+Sitemap: https://builder-orcin-kappa.vercel.app/sitemap.xml

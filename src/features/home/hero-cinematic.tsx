@@ -13,15 +13,7 @@
  *  - Reduced motion: one still photograph, no zoom, parallax, blur or cycling.
  */
 import { useEffect, useRef, useState } from "react"
-import {
-  AnimatePresence,
-  motion,
-  useMotionTemplate,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from "motion/react"
+import { AnimatePresence, m as motion, useMotionTemplate, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react"
 
 import { ActionButton } from "@/components/shared/action-button"
 import { ResponsiveImage } from "@/components/shared/responsive-image"
@@ -47,6 +39,14 @@ const SLIDES: Slide[] = [
   { name: "svc-residential", alt: "Row of new two-storey homes with sandstone facades at golden hour" },
   { name: "house-courtyard", alt: "Timber-clad family home with a courtyard entrance" },
 ]
+
+/**
+ * Rendered width of the photographs (they cover the screen, so on portrait
+ * screens they are wider than the screen). Tall phones are asked for a little
+ * less: behind the dark overlays the 1280px file looks the same and is half
+ * the download. Also used by the preload in index.html; keep the two in step.
+ */
+const SIZES = "(max-aspect-ratio: 3/4) 88vh, (max-aspect-ratio: 3/2) 150vh, 100vw"
 
 /** Seconds each photograph leads before the next fades in. */
 const HOLD = 7.5
@@ -106,6 +106,17 @@ export function HeroCinematic() {
   const contentOpacity = useTransform(p, [0, 0.5], [1, reduce ? 1 : 0])
 
   /* ---- Entrances ------------------------------------------------------- */
+  // The subtitle is the largest text on the first screen, so it is drawn from
+  // the very first frame (behind the loading screen) and only sharpens and
+  // rises as the page appears; a fade from invisible would hold back the
+  // moment the page counts as loaded.
+  const focus = reduce
+    ? {}
+    : {
+        initial: { y: 22, filter: "blur(8px)" },
+        animate: booted ? { y: 0, filter: "blur(0px)" } : undefined,
+        transition: { duration: 1.2, delay: 0.7, ease: EASE },
+      }
   const soft = (delay: number) =>
     reduce
       ? {}
@@ -162,7 +173,7 @@ export function HeroCinematic() {
                       name={s.name}
                       alt={active ? s.alt : ""}
                       priority={i === 0}
-                      sizes="(max-aspect-ratio: 3/2) 150vh, 100vw"
+                      sizes={SIZES}
                       className="size-full bg-night"
                       imgClassName={s.position}
                     />
@@ -208,11 +219,11 @@ export function HeroCinematic() {
             </h1>
           </div>
           <div className="lg:col-span-6 lg:pb-2">
-            <motion.p {...soft(0.95)} className="text-lead max-w-md text-white/80">
+            <motion.p {...focus} className="text-lead max-w-md text-white/80">
               Your build is one of the biggest decisions you&rsquo;ll make. Since 2001, we&rsquo;ve stood
               beside families and businesses from the first plan to the final key &mdash; and long after.
             </motion.p>
-            <motion.div {...soft(1.12)} className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
+            <motion.div {...soft(0.9)} className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
               <ActionButton variant="light" size="md" className="w-full sm:w-auto" onClick={openConsultation}>
                 Tell Us About Your Project
               </ActionButton>

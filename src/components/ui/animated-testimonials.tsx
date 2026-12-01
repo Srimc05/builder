@@ -16,7 +16,7 @@
  */
 import { useCallback, useEffect, useId, useMemo, useState, type KeyboardEvent } from "react"
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { AnimatePresence, m as motion, useReducedMotion } from "motion/react"
 
 import { ResponsiveImage } from "@/components/shared/responsive-image"
 import type { Testimonial } from "@/content/types"
