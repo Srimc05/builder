@@ -1,13 +1,11 @@
 import { IconBrandInstagram } from "@tabler/icons-react"
-import { ArrowUp } from "lucide-react"
-import { Link } from "react-router"
+import { ArrowUpRight } from "lucide-react"
 
 import { ActionButton } from "@/components/shared/action-button"
 import { MaskedLines, Reveal } from "@/components/shared/reveal"
 import { WhatsAppButton } from "@/components/shared/whatsapp-button"
 import { site } from "@/content/site"
 import { useConsultation } from "@/features/enquiry/consultation-context"
-import { scrollToY } from "@/lib/smooth-scroll"
 
 import { FooterScene } from "./footer-scene"
 
@@ -71,17 +69,19 @@ export function SiteFooter() {
             © {YEAR} {site.legalName}. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
-            <Link to="/privacy" className="focus-ring inline-flex min-h-11 items-center rounded-sm transition-colors hover:text-white">
-              Privacy policy
-            </Link>
-            <button
-              type="button"
-              onClick={() => scrollToY(0)}
-              className="focus-ring group inline-flex min-h-11 items-center gap-2 rounded-sm transition-colors hover:text-white"
+            <a
+              href="https://sri-portfolio-vert.vercel.app/"
+              target="_blank"
+              rel="noopener"
+              className="focus-ring group inline-flex min-h-11 items-center gap-1.5 rounded-sm transition-colors hover:text-white"
             >
-              Back to top
-              <ArrowUp aria-hidden className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5" />
-            </button>
+              Designed &amp; developed by <span className="font-semibold text-white/80 group-hover:text-white">Sri</span>
+              <ArrowUpRight
+                aria-hidden
+                className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
           </div>
         </div>
       </div>
